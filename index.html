@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>발리 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Square:wght@400;700;800&family=Nanum+Barun+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sea:      #0097B2;
+    --sea-deep: #006B82;
+    --sand:     #FDF6E3;
+    --sun:      #FFD166;
+    --mint:     #06D6A0;
+    --white:    #FFFFFF;
+    --text:     #1A3A42;
+    --muted:    #6B9FA8;
+    --note-bg:  #FFF8E1;
+    --note-bd:  #FFD166;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--sand);
+    font-family: 'Nanum Barun Gothic', 'Nanum Square', sans-serif;
+    color: var(--text);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 24px 50px;
+    text-align: center;
+    overflow: hidden;
+  }
+  /* 사누르 바다 사진 — 바다 영역이 보이도록 하단 기준 크롭 */
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    background:
+      url('https://images.pexels.com/photos/6801565/pexels-photo-6801565.jpeg?auto=compress&cs=tinysrgb&w=1600')
+      center bottom/cover no-repeat;
+  }
+  /* 딤 오버레이 */
+  .hero-dim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 20, 40, 0.08) 0%,
+      rgba(0, 20, 40, 0.32) 38%,
+      rgba(0, 15, 35, 0.68) 100%
+    );
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'Nanum Barun Gothic', sans-serif;
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--sun); font-weight: 700; margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'Nanum Square', sans-serif;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    color: var(--white);
+    line-height: 1.0; font-weight: 800;
+    margin-bottom: 32px;
+    text-shadow: 0 3px 30px rgba(0,0,0,.45);
+    letter-spacing: -2px;
+  }
+  .hero h1 span { color: var(--sun); }
+
+  /* ── NAV ── */
+  .nav-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .nav-tab {
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255,255,255,.4);
+    color: var(--white);
+    padding: 8px 18px; border-radius: 100px;
+    font-size: 13px;
+    font-family: 'Nanum Barun Gothic', sans-serif; font-weight: 700;
+    text-decoration: none; display: inline-block;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .nav-tab:hover { background: var(--sun); border-color: var(--sun); color: var(--text); }
+
+  /* ── WRAPPER ── */
+  .wrapper { max-width: 720px; margin: 0 auto; padding: 36px 16px 80px; }
+
+  /* ── DAY ── */
+  .day-section { margin-bottom: 52px; }
+  .day-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px; padding-bottom: 10px;
+    border-bottom: 2.5px solid var(--sea);
+  }
+  .day-pill {
+    background: var(--sea); color: var(--white);
+    padding: 4px 14px; border-radius: 100px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    font-family: 'Nanum Barun Gothic', sans-serif; white-space: nowrap;
+  }
+  .day-date {
+    font-family: 'Nanum Square', sans-serif;
+    font-size: 1.4rem; color: var(--sea-deep); font-weight: 800;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(to bottom, var(--sea), var(--mint));
+    border-radius: 2px;
+  }
+  .event {
+    position: relative; margin-bottom: 14px;
+    background: var(--white); border-radius: 14px; padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(0,100,130,.08);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .event:hover { box-shadow: 0 6px 20px rgba(0,100,130,.14); transform: translateY(-1px); }
+  .event::before {
+    content: ''; position: absolute; left: -28px; top: 17px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--sea); border: 2.5px solid var(--sand);
+  }
+  .event-top { display: flex; align-items: flex-start; gap: 12px; }
+  .event-time {
+    font-size: 11.5px; font-weight: 700; color: var(--muted);
+    font-family: 'Nanum Barun Gothic', sans-serif;
+    white-space: nowrap; padding-top: 2px; min-width: 86px;
+  }
+  .event-body { flex: 1; }
+  .event-title {
+    font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.4;
+    font-family: 'Nanum Square', sans-serif;
+  }
+  .event-detail {
+    font-size: 13px; color: #4a7a85; font-weight: 400; line-height: 1.6; margin-top: 3px;
+    font-family: 'Nanum Barun Gothic', sans-serif;
+  }
+
+  /* ── MAP BUTTON ── */
+  .map-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 9px; padding: 5px 13px;
+    background: var(--sea); color: var(--white);
+    border-radius: 100px; font-size: 12px; font-weight: 700;
+    text-decoration: none; font-family: 'Nanum Barun Gothic', sans-serif;
+    transition: background .2s, transform .15s;
+  }
+  .map-btn:hover { background: var(--sea-deep); transform: translateY(-1px); }
+  .map-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
+
+  /* ── WHATSAPP BUTTON ── */
+  .wa-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 8px; margin-left: 6px; padding: 5px 13px;
+    background: #25D366; color: var(--white);
+    border-radius: 100px; font-size: 12px; font-weight: 700;
+    text-decoration: none; font-family: 'Nanum Barun Gothic', sans-serif;
+    transition: background .2s, transform .15s;
+  }
+  .wa-btn:hover { background: #1aaa52; transform: translateY(-1px); }
+  .wa-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  /* ── NOTE ── */
+  .note {
+    display: block; margin-top: 8px; padding: 6px 11px;
+    background: var(--note-bg); border-left: 3px solid var(--note-bd);
+    border-radius: 0 8px 8px 0; font-size: 12px; color: #7a5a10;
+    font-weight: 700; line-height: 1.7; white-space: pre-line;
+    font-family: 'Nanum Barun Gothic', sans-serif;
+  }
+
+  footer {
+    text-align: center; font-size: 12px; color: var(--muted);
+    padding: 20px 16px 40px; font-family: 'Nanum Barun Gothic', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-dim"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Sanur · Bali · Indonesia</div>
+    <h1>발리 <span>가이드</span></h1>
+    <nav class="nav-tabs">
+      <a class="nav-tab" href="#day-619">6/19 금</a>
+      <a class="nav-tab" href="#day-620">6/20 토</a>
+      <a class="nav-tab" href="#day-621">6/21 일</a>
+      <a class="nav-tab" href="#day-622">6/22 월</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrapper">
+
+  <svg style="display:none">
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.948-1.42A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.073-1.117l-.292-.174-3.037.872.845-3.11-.19-.314A7.956 7.956 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></symbol>
+  </svg>
+
+  <!-- 6/19 -->
+  <section class="day-section" id="day-619">
+    <div class="day-header">
+      <span class="day-pill">DAY 1</span>
+      <span class="day-date">6/19 금</span>
+    </div>
+    <div class="timeline">
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">18:00</span>
+          <div class="event-body">
+            <div class="event-title">비행기 탑승</div>
+            <div class="event-detail">KE433편 탑승</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">23:50</span>
+          <div class="event-body">
+            <div class="event-title">응우라라이 공항 도착</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/Uq6AA9gCBovSWkz39" target="_blank">
+              <svg><use href="#pin"/></svg> I Gusti Ngurah Rai International Airport
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">01:00</span>
+          <div class="event-body">
+            <div class="event-title">이동</div>
+            <div class="event-detail">픽업 택시 탑승</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">02:30</span>
+          <div class="event-body">
+            <div class="event-title">숙소 체크인</div>
+            <div class="event-detail">더 에비텔 리조트 우붓</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/wp52MpRVZLRs9DTDA" target="_blank">
+              <svg><use href="#pin"/></svg> The Evitel Resort Ubud
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6/20 -->
+  <section class="day-section" id="day-620">
+    <div class="day-header">
+      <span class="day-pill">DAY 2</span>
+      <span class="day-date">6/20 토</span>
+    </div>
+    <div class="timeline">
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">11:00</span>
+          <div class="event-body">
+            <div class="event-title">조식</div>
+            <div class="event-detail">피손우붓 (스테이크, 파스타 맛집)</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/WHszss88pVVEDCdH7" target="_blank">
+              <svg><use href="#pin"/></svg> Pison Ubud
+            </a>
+            <a class="wa-btn" href="https://wa.me/6281337749328" target="_blank">
+              <svg><use href="#wa"/></svg> 왓츠앱
+            </a>
+            <span class="note">★ 꼭 가야함!
+오전 11시 이후 방문 추천 (브런치 타임 끝나고)
+
+〈메뉴 추천〉
+1. 트러플 텐더로인 스테이크
+2. 블랙페퍼 립아이 온 프라이즈
+3. 스캘럽 멘타이코 파스타</span>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">12:00</span>
+          <div class="event-body">
+            <div class="event-title">젤라또</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/5hLB3D5YqARHYUwXA" target="_blank">
+              <svg><use href="#pin"/></svg> Pinkies Gelato &amp; Coffee Ubud
+            </a>
+            <span class="note">젤라또 종류 다양, 맛있음</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">12:00</span>
+          <div class="event-body">
+            <div class="event-title">체크아웃 &amp; 짐 보관</div>
+            <div class="event-detail">숙소에 짐 맡기기</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">12:30~16:00</span>
+          <div class="event-body">
+            <div class="event-title">자유시간 (관광/쇼핑)</div>
+            <div class="event-detail">몽키포레스트, 쇼핑거리, 우붓시장, 우붓왕궁, 마사지, 네일샵 등</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">16:30~17:00</span>
+          <div class="event-body">
+            <div class="event-title">장보기 &amp; 집합</div>
+            <div class="event-detail">코코마트 집합 (과일, 맥주, 과자 등 구매) 후 숙소 이동</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/kS8UM6CgC16EagqR6" target="_blank">
+              <svg><use href="#pin"/></svg> Coco Supermarket
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">17:30</span>
+          <div class="event-body">
+            <div class="event-title">짐 찾기</div>
+            <div class="event-detail">1번 숙소에서 짐 찾고 택시 호출</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">17:30</span>
+          <div class="event-body">
+            <div class="event-title">저녁 식사</div>
+            <div class="event-detail">시트러스 베리 우붓 식사 후 이동 또는 숙소에서 배달</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/8wSvQPVLvf8xjjVW9" target="_blank">
+              <svg><use href="#pin"/></svg> Citrus Berry Ubud
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">18:00</span>
+          <div class="event-body">
+            <div class="event-title">숙소 휴식</div>
+            <div class="event-detail">과일 먹고 수영하고 술 마시며 놀기</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/8Tfc85NcqMhmC8my9" target="_blank">
+              <svg><use href="#pin"/></svg> Villa Blue Parrot
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6/21 -->
+  <section class="day-section" id="day-621">
+    <div class="day-header">
+      <span class="day-pill">DAY 3</span>
+      <span class="day-date">6/21 일</span>
+    </div>
+    <div class="timeline">
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">11:00</span>
+          <div class="event-body">
+            <div class="event-title">이동</div>
+            <div class="event-detail">택시 타고 퍼피요가로 이동</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">11:30~12:30</span>
+          <div class="event-body">
+            <div class="event-title">퍼피요가</div>
+            <div class="event-detail">퍼피요가 체험</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/LDZfz3GNSSmuvsMh7" target="_blank">
+              <svg><use href="#pin"/></svg> Puppy Yoga Bali Rizki
+            </a>
+            <span class="note">사전 예약 필요</span>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">12:30~14:00</span>
+          <div class="event-body">
+            <div class="event-title">점심 식사</div>
+            <div class="event-detail">장소 미정</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/hGj13wnK2Z9yXoRT9" target="_blank">
+              <svg><use href="#pin"/></svg> Yoora Kimbap
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">14:00~14:30</span>
+          <div class="event-body">
+            <div class="event-title">이동</div>
+            <div class="event-detail">계단식 논(뜨갈랄랑)으로 이동</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">14:30~17:30</span>
+          <div class="event-body">
+            <div class="event-title">수영장 &amp; 카페</div>
+            <div class="event-detail">수영장 및 우붓스윙 딸린 카페에서 휴식</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/qc69HbTniBQG2bRq7" target="_blank">
+              <svg><use href="#pin"/></svg> Cretya Ubud
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">17:30~18:00</span>
+          <div class="event-body">
+            <div class="event-title">이동</div>
+            <div class="event-detail">3-40분 예상</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">18:00</span>
+          <div class="event-body">
+            <div class="event-title">저녁 식사 (느좋)</div>
+            <div class="event-detail">Ferro grill 레스토랑 (인당 3~4만원, 법카 결제?)</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/JpqPuxZqKztE9V3y7" target="_blank">
+              <svg><use href="#pin"/></svg> FERRO Grill Restaurant &amp; Bar
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">19:00</span>
+          <div class="event-body">
+            <div class="event-title">이동 및 자유시간</div>
+            <div class="event-detail">숙소 이동 또는 자유 시간</div>
+            <span class="note">저녁 먹고 마사지 받고 들어가도됨</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6/22 -->
+  <section class="day-section" id="day-622">
+    <div class="day-header">
+      <span class="day-pill">DAY 4</span>
+      <span class="day-date">6/22 월</span>
+    </div>
+    <div class="timeline">
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">08:00</span>
+          <div class="event-body">
+            <div class="event-title">이동</div>
+            <div class="event-detail">택시타고 사누르 이동</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">9:55~11:30</span>
+          <div class="event-body">
+            <div class="event-title">스노쿨링</div>
+            <div class="event-detail">사누르 스노쿨링</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/oTmpgkWEZV3MH7HF7" target="_blank">
+              <svg><use href="#pin"/></svg> Heaven's Corner Activities
+            </a>
+            <a class="wa-btn" href="http://wa.link/pyllp7" target="_blank">
+              <svg><use href="#wa"/></svg> 왓츠앱
+            </a>
+            <span class="note">왓츠앱에서 사전 예약 필요
+만조/간조 상태에 따라서 1일전에 시간 확정해줌
+
+스노쿨링 하고나서 숙소가서 샤워해야함</span>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">12:00~13:00</span>
+          <div class="event-body">
+            <div class="event-title">점심 식사</div>
+            <div class="event-detail">근처 해변가에서 식사</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">13:00~14:00</span>
+          <div class="event-body">
+            <div class="event-title">아이스크림</div>
+            <div class="event-detail">젤라또</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/3TPsAUCWmA49uLun7" target="_blank">
+              <svg><use href="#pin"/></svg> Massimo Gelato
+            </a>
+            <span class="note">젤라또 맛집 : 빨리녹으니 콘보단 컵으로 추천</span>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">14:00~14:30</span>
+          <div class="event-body">
+            <div class="event-title">이동</div>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">14:30~16:30</span>
+          <div class="event-body">
+            <div class="event-title">쇼핑</div>
+            <div class="event-detail">아이콘 발리 쇼핑</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/MVR7abZMDLf9syjj7" target="_blank">
+              <svg><use href="#pin"/></svg> Icon Bali
+            </a>
+            <span class="note">티켓투더문 가방 우붓보다 종류 많음</span>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">17:00~18:30</span>
+          <div class="event-body">
+            <div class="event-title">저녁 식사</div>
+            <div class="event-detail">해변가에서 저녁</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/9hMriYb3YLxYJaGj7" target="_blank">
+              <svg><use href="#pin"/></svg> The Restaurant at Tandjung Sari
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">19:00~20:00</span>
+          <div class="event-body">
+            <div class="event-title">마사지</div>
+            <div class="event-detail">1시간</div>
+            <a class="map-btn" href="https://maps.app.goo.gl/G6wECF5m1WxEzXMD9" target="_blank">
+              <svg><use href="#pin"/></svg> Donna Spa Tamblingan
+            </a>
+            <span class="note">가성비 마사지</span>
+          </div>
+        </div>
+      </div>
+      <div class="event">
+        <div class="event-top">
+          <span class="event-time">20:00</span>
+          <div class="event-body">
+            <div class="event-title">우붓 이동</div>
+            <div class="event-detail">택시</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>발리 가이드</footer>
+</body>
+</html>
